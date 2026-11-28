@@ -399,7 +399,8 @@ BOOL XOutputSetState(DWORD UserIndex, XINPUT_GAMEPAD* pGamepad)
 		buffer[9] = 0x14;
 
 		// concat gamepad info to buffer
-		memcpy_s(&buffer[10], _countof(buffer), pGamepad, sizeof(XINPUT_GAMEPAD));
+		// FIX: destsz must be the remaining size of the destination buffer. It may lead to undefined behavior if there is a runtime constraint violation.
+		memcpy_s(&buffer[10], _countof(buffer) - 10, pGamepad, sizeof(XINPUT_GAMEPAD));
 
 		// vibration and LED info end up here
 		BYTE output[FEEDBACK_BUFFER_LENGTH] = {};
@@ -441,7 +442,10 @@ BOOL XOutputSetGetState(DWORD UserIndex, XINPUT_GAMEPAD * pGamepad, PBYTE bVibra
 	buffer[9] = 0x14;
 
 	// concat gamepad info to buffer
-	memcpy_s(&buffer[10], _countof(buffer), pGamepad, sizeof(XINPUT_GAMEPAD));
+	// FIX: destsz must be the remaining size of the destination buffer. It may lead to undefined behavior if there is a runtime constraint violation.
+	// it will write destsz number of zeroes to the destination buffer if destsz is not greater than RSIZE_MAX and destination buffer is valid.
+	// 
+	memcpy_s(&buffer[10], _countof(buffer) - 10, pGamepad, sizeof(XINPUT_GAMEPAD));
 
 	// vibration and LED info end up here
 	BYTE output[FEEDBACK_BUFFER_LENGTH] = {};
