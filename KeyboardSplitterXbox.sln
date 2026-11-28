@@ -1,14 +1,17 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.21005.1
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12412.261 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KeyboardSplitter", "KeyboardSplitter\KeyboardSplitter.csproj", "{FD02AC73-7F6D-48FC-851F-55D1499D0161}"
 	ProjectSection(ProjectDependencies) = postProject
-		{C451A00E-77F1-4F3F-B7EE-27DC712EA316} = {C451A00E-77F1-4F3F-B7EE-27DC712EA316}
 		{C25D1435-780B-41BA-9097-1B4A296F0603} = {C25D1435-780B-41BA-9097-1B4A296F0603}
+		{C451A00E-77F1-4F3F-B7EE-27DC712EA316} = {C451A00E-77F1-4F3F-B7EE-27DC712EA316}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Interceptor", "Interceptor\Interceptor.csproj", "{C451A00E-77F1-4F3F-B7EE-27DC712EA316}"
+	ProjectSection(ProjectDependencies) = postProject
+		{ADBCFC5D-A992-4442-B04A-59ADE8EEFFB4} = {ADBCFC5D-A992-4442-B04A-59ADE8EEFFB4}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirtualXbox", "VirtualXbox\VirtualXbox.csproj", "{C25D1435-780B-41BA-9097-1B4A296F0603}"
 	ProjectSection(ProjectDependencies) = postProject
@@ -171,5 +174,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9CEAA5BC-E9EF-4736-8677-81F864491118}
 	EndGlobalSection
 EndGlobal
